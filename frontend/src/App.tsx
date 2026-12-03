@@ -1,122 +1,91 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from "react";
+import type { Log } from "../types/Log";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [equipement, setEquipement] = useState(false);
+  const [logs, setLogs] = useState<Log[]>([]);
+  const armes = [
+    {
+      id: 1,
+      name: "ak47",
+      path: "weapons/AK-47_Gold_Arabesque.png",
+    },
+
+    {
+      id: 2,
+      name: "awp",
+      path: "weapons/AWP_Dragon_Lore.png",
+    },
+
+    {
+      id: 3,
+      name: "Deagle",
+      path: "weapons/Desert_Eagle_Printstream.png",
+    },
+
+    {
+      id: 4,
+      name: "Karambit",
+      path: "weapons/Karambit_Doppler.png",
+    },
+
+    {
+      id: 5,
+      name: "M4",
+      path: "weapons/M4A1-S_Fade.png",
+    },
+  ];
+
+  function equipementchange() {
+    setEquipement(true);
+  }
+
+  useEffect(() => {
+    async function fetchData() {
+      const rawData = await fetch("http://localhost:5174/logs");
+      const cleanData = (await rawData.json()) as Log[];
+      setLogs(cleanData);
+    }
+    fetchData();
+  }, [equipement]);
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+      <header className="header-container">
+        <button onClick={equipementchange} className="equipement">
+          Mon Equipement
         </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      </header>
+      <div className="content-image-text">
+        <div className="container-text-main">
+          <h1 className="main-text">Choisi tes armes dés maintenant !</h1>
+          <div className="for-border-under-text"></div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+        <div className="container-for-main-image">
+          <img className="main-image" src="cs2-logo.jpeg" alt="cs-2-logo" />
         </div>
-      </section>
+      </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <div className="container-weapons">
+        <div className="main-container-for-weapons">
+          {armes.map((arme) => (
+            <div key={arme.id} className="container-each-weapon">
+              <img src={arme.path} alt={arme.name} className="image-weapons" />
+              <div className="container-button-action">
+                <button className="button-action">Add</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <p>aa</p>
+      </div>
+
+      <div className="footer"></div>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
